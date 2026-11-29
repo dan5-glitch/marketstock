@@ -518,7 +518,8 @@ Why: one error handler is the final layer for predictable JSON responses. It pre
 ```sh
 git switch main
 git pull origin main
-git switch -c patch-product-Luma-Chrisparr
+# Replace YourName with your name or username, for example: patch-product-Jane-Doe
+git switch -c patch-product-<YourName>
 npm run dev
 ```
 
@@ -574,10 +575,29 @@ git diff
 git add src requests schema.sql package-lock.json .gitignore
 git diff --cached --stat
 git commit -m "Add PATCH product endpoint"
-git push -u origin patch-product-Luma-Chrisparr
+
+# Replace YourName with the exact branch name created above
+git push -u origin patch-product-<YourName>
 ```
 
-Do not add `.env` or `node_modules/`.
+On Windows PowerShell, create the branch name in a variable and push it:
+
+```powershell
+$Branch = "patch-product-<YourName>"
+git push -u origin $Branch
+```
+
+If the student is working from an individual fork, push to that fork and then open a pull request to the group repository:
+
+```sh
+git remote -v
+git remote add fork https://github.com/<YourUsername>/marketstock.git
+git push -u fork patch-product-<YourName>
+```
+
+Do not push implementation or assignment work directly to `main`.
+
+Do not add `.env` or `node_modules/` to Git.
 
 Open a pull request with:
 
