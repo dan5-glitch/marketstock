@@ -1,0 +1,26 @@
+@base = http://localhost:3000/api
+@token = paste-token-from-login-here
+
+### Log in as owner
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "phone": "670000000", "password": "demo-owner" }
+
+### List low-stock products
+GET {{base}}/products?low=true
+Authorization: Bearer {{token}}
+
+### Create a product
+POST {{base}}/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "name": "Sugar (1 kg)", "unit": "kg", "buyPrice": 750, "sellPrice": 900, "quantity": 20, "minQuantity": 5 }
+
+### Should fail with 400
+POST {{base}}/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "name": "Oil", "unit": "litre", "buyPrice": -5, "sellPrice": 1300 }
