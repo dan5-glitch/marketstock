@@ -1,5 +1,5 @@
 @base = http://localhost:3000/api
-@token = paste-token-from-login-here
+@token = f341a50df0e86e5cced389ef14d094f958087aabaacef552
 
 ### Log in as owner
 POST {{base}}/auth/login
@@ -9,18 +9,37 @@ Content-Type: application/json
 
 ### List low-stock products
 GET {{base}}/products?low=true
-Authorization: Bearer {{token}}
+Authorization: Bearer f341a50df0e86e5cced389ef14d094f958087aabaacef552
 
 ### Create a product
 POST {{base}}/products
 Content-Type: application/json
-Authorization: Bearer {{token}}
+Authorization: Bearer f341a50df0e86e5cced389ef14d094f958087aabaacef552
 
 { "name": "Sugar (1 kg)", "unit": "kg", "buyPrice": 750, "sellPrice": 900, "quantity": 20, "minQuantity": 5 }
 
 ### Should fail with 400
 POST {{base}}/products
 Content-Type: application/json
-Authorization: Bearer {{token}}
+Authorization: Bearer f341a50df0e86e5cced389ef14d094f958087aabaacef552
 
 { "name": "Oil", "unit": "litre", "buyPrice": -5, "sellPrice": 1300 }
+
+### Update product successfully
+PATCH {{base}}/products/1
+Content-Type: application/json
+Authorization: Bearer f341a50df0e86e5cced389ef14d094f958087aabaacef552
+
+{
+  "sellPrice": 950,
+  "minQuantity": 8
+}
+
+### Update product with invalid price
+PATCH {{base}}/products/1
+Content-Type: application/json
+Authorization: Bearer f341a50df0e86e5cced389ef14d094f958087aabaacef552
+
+{
+  "sellPrice": "abc"
+}

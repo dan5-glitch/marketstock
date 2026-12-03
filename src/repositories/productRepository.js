@@ -1,3 +1,4 @@
+
 function toProduct(row) {
   if (!row) return null;
   return {
@@ -34,7 +35,23 @@ function productRepository(db) {
     db.prepare("UPDATE products SET quantity = quantity - ? WHERE id = ?").run(quantity, id);
   }
 
-  return { findAll, findById, insert, decreaseStock };
+  function update(id, fields) {
+    const product = findById(id);
+    if (!product) return null;
+
+    const sellPrice = fields.sellPrice ?? product.sellPrice;
+    const minQuantity = fields.minQuantity ?? product.minQuantity;
+
+    db.prepare(`
+      UPDATE products
+      SET sell_price = ?, min_quantity = ?
+      WHERE id = ?
+    `).run(sellPrice, minQuantity, id);
+
+    return findById(id);
+  }
+
+  return { findAll, findById, insert, decreaseStock, update };
 }
 
 module.exports = { productRepository };

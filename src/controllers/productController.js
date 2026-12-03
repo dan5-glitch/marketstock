@@ -9,6 +9,11 @@ function productController(service) {
     create(req, res) {
       res.status(201).json(service.create(req.body));
     },
+    update(req, res) {
+      res.json(
+        service.update(Number(req.params.id), req.body)
+      );
+    },
   };
 }
 

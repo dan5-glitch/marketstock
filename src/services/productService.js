@@ -32,7 +32,24 @@ function productService(repo) {
     return repo.insert({ name: name.trim(), unit, buyPrice, sellPrice, quantity, minQuantity });
   }
 
-  return { list, get, create };
+  function update(id, input) {
+  const product = repo.findById(id);
+
+  if (!product) {
+    throw new NotFoundError(`No product with id ${id}`);
+  }
+
+  const sellPrice = input.sellPrice ?? product.sellPrice;
+  const minQuantity = input.minQuantity ?? product.minQuantity;
+
+  requireWholeNumber("sellPrice", sellPrice);
+  requireWholeNumber("minQuantity", minQuantity);
+
+  return repo.update(id, { sellPrice, minQuantity });
+}
+
+  return { list, get, create, update };
 }
 
 module.exports = { productService, isLow };
+
